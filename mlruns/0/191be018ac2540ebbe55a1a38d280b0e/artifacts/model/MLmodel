@@ -1,0 +1,48 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.10.0
+mlflow_version: 2.19.0
+model_size_bytes: 32781952
+model_uuid: 0a7d5a02a3934456805c9502770113df
+run_id: 191be018ac2540ebbe55a1a38d280b0e
+signature:
+  inputs: '[{"type": "double", "name": "usia", "required": true}, {"type": "double",
+    "name": "pengalaman_kerja_tahun", "required": true}, {"type": "double", "name":
+    "jumlah_anggota_keluarga", "required": true}, {"type": "double", "name": "pendapatan_bulanan",
+    "required": true}, {"type": "double", "name": "pengeluaran_perumahan", "required":
+    true}, {"type": "double", "name": "pengeluaran_makanan", "required": true}, {"type":
+    "double", "name": "pengeluaran_transportasi", "required": true}, {"type": "double",
+    "name": "pengeluaran_pendidikan", "required": true}, {"type": "double", "name":
+    "pengeluaran_kesehatan", "required": true}, {"type": "double", "name": "pengeluaran_hiburan",
+    "required": true}, {"type": "double", "name": "pengeluaran_lainnya", "required":
+    true}, {"type": "double", "name": "total_pengeluaran", "required": true}, {"type":
+    "double", "name": "tabungan_bulanan", "required": true}, {"type": "double", "name":
+    "jenis_kelamin_Pria", "required": true}, {"type": "double", "name": "jenis_kelamin_Wanita",
+    "required": true}, {"type": "double", "name": "distrik_BSD City", "required":
+    true}, {"type": "double", "name": "distrik_Bintaro", "required": true}, {"type":
+    "double", "name": "distrik_Ciledug", "required": true}, {"type": "double", "name":
+    "distrik_Ciputat", "required": true}, {"type": "double", "name": "distrik_Karawaci",
+    "required": true}, {"type": "double", "name": "distrik_Pamulang", "required":
+    true}, {"type": "double", "name": "distrik_Serpong", "required": true}, {"type":
+    "double", "name": "distrik_Tangerang", "required": true}, {"type": "double", "name":
+    "distrik_Tangerang Kota", "required": true}, {"type": "double", "name": "distrik_Tangerang
+    Selatan", "required": true}, {"type": "double", "name": "sektor_pekerjaan_Freelance",
+    "required": true}, {"type": "double", "name": "sektor_pekerjaan_Lainnya", "required":
+    true}, {"type": "double", "name": "sektor_pekerjaan_Pemerintahan", "required":
+    true}, {"type": "double", "name": "sektor_pekerjaan_Swasta", "required": true},
+    {"type": "double", "name": "sektor_pekerjaan_Wirausaha", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-12-10 22:42:32.701539'

@@ -1,0 +1,15 @@
+artifact_uri: file:///home/runner/work/Eksperimen_SML_Workflow-CI/Eksperimen_SML_Workflow-CI/mlruns/0/191be018ac2540ebbe55a1a38d280b0e/artifacts
+end_time: 1796942556900
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 191be018ac2540ebbe55a1a38d280b0e
+run_name: aged-crab-927
+run_uuid: 191be018ac2540ebbe55a1a38d280b0e
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796942546351
+status: 3
+tags: []
+user_id: runner
