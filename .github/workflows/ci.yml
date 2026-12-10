@@ -57,7 +57,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mlruns/
-          git diff --staged --quiet || (git commit -m "Add MLflow artifacts for run ${RUN_ID} [skip ci]" && git push)
+          git diff --staged --quiet && exit 0
+          git commit -m "Add MLflow artifacts for run ${RUN_ID} [skip ci]"
+          # Re-run memakai commit lama, jadi branch harus disusul dulu sebelum push.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Build Docker Model
         # Default (virtualenv) memasang python3.9 di ubuntu dan gagal di-build; local memakai python:<versi>-slim.
