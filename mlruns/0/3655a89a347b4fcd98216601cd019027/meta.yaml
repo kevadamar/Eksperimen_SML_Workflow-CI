@@ -1,0 +1,15 @@
+artifact_uri: file:///home/runner/work/Eksperimen_SML_Workflow-CI/Eksperimen_SML_Workflow-CI/mlruns/0/3655a89a347b4fcd98216601cd019027/artifacts
+end_time: 1796940973473
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 3655a89a347b4fcd98216601cd019027
+run_name: nervous-moose-58
+run_uuid: 3655a89a347b4fcd98216601cd019027
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796940961072
+status: 3
+tags: []
+user_id: runner
