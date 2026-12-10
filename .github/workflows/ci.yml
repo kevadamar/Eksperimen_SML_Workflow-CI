@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "MLProject/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  IMAGE: ${{ secrets.DOCKER_HUB_USERNAME }}/status-keuangan-tangerang
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up job
+        run: echo "Re-training model dari MLProject"
+
+      - name: Run actions/checkout@v4
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+
+      - name: Check Env
+        run: |
+          python --version
+          pip --version
+
+      - name: Install dependencies
+        run: pip install mlflow==2.19.0 scikit-learn==1.10.0 pandas==2.3.3 numpy==2.5.5
+
+      - name: Run mlflow project
+        run: mlflow run MLProject --env-manager=local
+
+      - name: Get latest MLflow run_id
+        run: |
+          RUN_ID=$(python -c "import mlflow; print(mlflow.search_runs(experiment_ids=['0'], order_by=['start_time DESC']).run_id[0])")
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          echo "Latest run_id: $RUN_ID"
+
+      - name: Upload artifacts to GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlruns-${{ env.RUN_ID }}
+          path: mlruns/
+
+      - name: Upload artifacts to GitHub repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mlruns/
+          git diff --staged --quiet || (git commit -m "Add MLflow artifacts for run ${RUN_ID} [skip ci]" && git push)
+
+      - name: Build Docker Model
+        # Default (virtualenv) memasang python3.9 di ubuntu dan gagal di-build; local memakai python:<versi>-slim.
+        run: mlflow models build-docker -m "runs:/${RUN_ID}/model" -n status-keuangan-tangerang --env-manager local
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
+
+      - name: Tag Docker Image
+        run: |
+          docker tag status-keuangan-tangerang "$IMAGE:latest"
+          docker tag status-keuangan-tangerang "$IMAGE:${RUN_ID}"
+
+      - name: Push Docker Image
+        run: docker push --all-tags "$IMAGE"
+
+      - name: Complete job
+        run: echo "Model ${RUN_ID} dilatih, artefak disimpan, image $IMAGE didorong ke Docker Hub"
